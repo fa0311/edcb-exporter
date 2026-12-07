@@ -1,0 +1,8 @@
+services:
+  edcb-exporter:
+    image: ghcr.io/fa0311/edcb-exporter:latest
+    restart: unless-stopped
+    environment:
+      - EDCB_URL=http://edcb.example.com:5510
+    ports:
+      - "9112:9112"

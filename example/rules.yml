@@ -1,0 +1,11 @@
+groups:
+  - name: recording
+    rules:
+      # last_over_time keeps the alerts from resolving and firing again when a few scrapes fail
+      - alert: RecordingFailed
+        expr: last_over_time(edcb_recording_failed[10m]) == 1
+        labels:
+          severity: warning
+        annotations:
+          summary: "Recording failed"
+          description: "{{ $labels.title }} ({{ $labels.service }}, {{ $labels.start }}): {{ $labels.reason }}"
